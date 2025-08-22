@@ -1,0 +1,35 @@
+Crea un progetto Node.js + Express con SQLite chiamato “FANTA FIGA”.
+Deve esporre una SPA mobile-first servita da Express (cartella public/).
+Funzioni: CRUD di giocatori, categorie (macro-aree) con punti, ed “eventi” di punteggio; classifica calcolata sul server.
+Precarica queste categorie e punti (modificabili in app):
+Interazioni: +1 “Numero chiesto”, +2 “Numero ottenuto”, +3 “Match dating app”, +5 “Primo appuntamento”, +10 “Bacio”, +20 “Missione completata”.
+Extra bonus: +5 “Conquista inaspettata”, +5 “Trasferta/viaggio”, +10 “Doppietta in una serata”, +15 “Colpo di scena”.
+Malus leggeri (−3): “Friendzone ufficiale”, “Ubriacatura leggera”.
+Malus medi (−5): “Rifiuto clamoroso”, “Numero falso”.
+Malus pesanti (−10): “Ubriacatura rovina serata”, “Ex riconquistata e mollata”.
+Malus epici (−15): “Fallimento epico”, “Disastro che rovina la serata a tutti”.
+Endpoints REST:
+
+GET /api/players, POST /api/players, PATCH /api/players/:id, DELETE /api/players/:id
+
+GET /api/categories, POST /api/categories, PATCH /api/categories/:id, DELETE /api/categories/:id
+
+GET /api/events?limit=&playerId=, POST /api/events (body: {playerId, categoryId, delta, note, ts})
+
+GET /api/leaderboard (ritorna giocatori con totale punti).
+DB: tabelle players(id, name, created_at), categories(id, name, group_name, points, created_at), events(id, player_id, category_id, delta, note, ts).
+Server in index.js (Express + better-sqlite3). Statici da public/.
+Frontend: public/index.html, public/style.css, public/app.js.
+UI mobile (≤ 420px) con 4 tab: Giocatori, Punteggi, Classifica, Impostazioni.
+
+Giocatori: lista + form “Aggiungi giocatore”.
+
+Punteggi: selettore giocatore + griglia categorie (tap = aggiungi/sub con conferma); campo nota opzionale; cronologia ultimi eventi con undo (cancella ultimo evento).
+
+Classifica: tabella ordinata per punti, aggiornamento live.
+
+Impostazioni: CRUD categorie (nome, gruppo, punti +/−).
+Requisiti UX: tutto senza ricaricare pagina; fetch API; toasts; conferme.
+Aggiungi un pulsante “Condividi stanza” che mostra/consente copia del link del Repl (così altri telefoni possono entrare e aggiungere giocatori).
+Avvia su porta $PORT per compatibilità Replit.
+Fornisci i file completi: package.json, index.js, public/index.html, public/style.css, public/app.js.
